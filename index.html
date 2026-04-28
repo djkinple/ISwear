@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>【出口成髒】I SWEAR 全台特映闖關贈票活動</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body { font-family: "Microsoft JhengHei", sans-serif; background-color: #000; color: #fff; }
+        .accent-color { color: #facc15; }
+        .hidden { display: none; }
+        .visible { display: block; }
+        .btn-locked { opacity: 0.3; cursor: not-allowed; pointer-events: none; }
+        
+        /* 證書樣式 */
+        .cert-taipei { background: #002366 !important; border-color: #C0C0C0 !important; color: #fff !important; }
+        .cert-taichung { background: #F8F8F8 !important; border-color: #E6C79C !important; color: #000 !important; }
+        .cert-kaohsiung { background: #006633 !important; border-color: #B87333 !important; color: #fff !important; }
+    </style>
+</head>
+<body class="p-4 md:p-8">
+
+    <header class="text-center mb-10">
+        <img src="SWEAR_INTL_1SHT_FNL.jpg" class="max-w-md mx-auto my-10 rounded-lg shadow-xl" alt="出口成髒電影海報">
+        <h1 class="text-3xl md:text-5xl font-bold mb-4 accent-color">【出口成髒】I SWEAR</h1>
+    </header>
+
+    <section class="max-w-4xl mx-auto mb-16">
+        <h2 class="text-2xl font-bold mb-6 text-center">觀看官方預告</h2>
+        <div class="aspect-video bg-zinc-900 rounded-lg overflow-hidden shadow-2xl mb-4">
+            <iframe class="w-full h-full" 
+                src="https://www.youtube.com/embed/0STKjQGTdoE" 
+                title="YouTube video player" frameborder="0" 
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                allowfullscreen></iframe>
+        </div>
+    </section>
+
+    <section class="max-w-4xl mx-auto mb-16 border-l-4 border-yellow-400 pl-6">
+        <h2 class="text-2xl font-bold mb-4">電影故事</h2>
+        <p class="leading-loose text-gray-300">
+            改編自真實故事。1980年代英國少年約翰戴維森診斷出罹患妥瑞氏症。面對無法控制的言語衝動。他在人際關係中掙扎。男主角羅伯特阿拉馬約以極具層次的情感爆發力。擊敗多位影帝對手。本片重新定義何謂正常。
+        </p>
+    </section>
+
+    <section class="max-w-4xl mx-auto mb-16 text-center bg-zinc-900 p-8 rounded-lg">
+        <h2 class="text-2xl font-bold mb-4">第一步：社群任務</h2>
+        <p id="unlock-hint" class="text-yellow-500 mb-6 font-bold">★ 請點擊 FB 與 Instagram 連結完成任務。即可解鎖闖關遊戲。</p>
+        <div class="flex flex-col md:flex-row justify-center gap-4">
+            <a href="https://www.facebook.com/djkinple" onclick="socialClick('fb')" target="_blank" class="bg-blue-600 px-8 py-3 rounded-full font-bold transition-all">Facebook 追蹤</a>
+            <a href="https://www.instagram.com/kinpletw" onclick="socialClick('ig')" target="_blank" class="bg-gradient-to-r from-purple-500 to-pink-500 px-8 py-3 rounded-full font-bold hover:scale-105 transition-all">Instagram 追蹤</a>
+        </div>
+    </section>
+
+    <section class="max-w-4xl mx-auto mb-16 text-center">
+        <h2 class="text-2xl font-bold mb-6">第二步：妥瑞氏症 5 題知識挑戰</h2>
+        <div id="game-container" class="bg-zinc-800 p-8 rounded-lg min-h-[300px]">
+            <div id="question-1" class="question-card visible">
+                <p class="text-xl mb-6">1. 妥瑞氏症主要是由於大腦中的什麼出了問題？</p>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <button id="q1-opt1" onclick="checkAnswer(1, true)" class="quiz-btn btn-locked bg-zinc-700 py-3 rounded">神經網絡傳導</button>
+                    <button id="q1-opt2" onclick="checkAnswer(1, false)" class="quiz-btn btn-locked bg-zinc-700 py-3 rounded">消化系統代謝</button>
+                </div>
+            </div>
+            <div id="question-2" class="question-card hidden">
+                <p class="text-xl mb-6">2. 妥瑞氏症典型症狀（抽動）包括以下哪些？</p>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <button onclick="checkAnswer(2, false)" class="bg-zinc-700 hover:bg-yellow-500 py-3 rounded">持續性發燒感冒</button>
+                    <button onclick="checkAnswer(2, true)" class="bg-zinc-700 hover:bg-yellow-500 py-3 rounded">眨眼、清喉嚨、聳肩</button>
+                </div>
+            </div>
+            <div id="question-3" class="question-card hidden">
+                <p class="text-xl mb-6">3. 我們該如何對待妥瑞氏症患者？</p>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <button onclick="checkAnswer(3, true)" class="bg-zinc-700 hover:bg-yellow-500 py-3 rounded">給予同理心與不誤解</button>
+                    <button onclick="checkAnswer(3, false)" class="bg-zinc-700 hover:bg-yellow-500 py-3 rounded">要求其控制行為</button>
+                </div>
+            </div>
+            <div id="question-4" class="question-card hidden">
+                <p class="text-xl mb-6">4. 妥瑞氏症的「抽動」是患者故意表現的嗎？</p>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <button onclick="checkAnswer(4, true)" class="bg-zinc-700 hover:bg-yellow-500 py-3 rounded">否。是無法控制的衝動</button>
+                    <button onclick="checkAnswer(4, false)" class="bg-zinc-700 hover:bg-yellow-500 py-3 rounded">是。是為了引起注意</button>
+                </div>
+            </div>
+            <div id="question-5" class="question-card hidden">
+                <p class="text-xl mb-6">5. 壓力或緊張會讓妥瑞氏症症狀加重嗎？</p>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <button onclick="checkAnswer(5, true)" class="bg-zinc-700 hover:bg-yellow-500 py-3 rounded">是。情緒波動會影響頻率</button>
+                    <button onclick="checkAnswer(5, false)" class="bg-zinc-700 hover:bg-yellow-500 py-3 rounded">否。兩者完全無關</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="form-section" class="max-w-2xl mx-auto mb-20 hidden text-center">
+        <h2 class="text-2xl font-bold mb-6 accent-color">闖關成功！請填寫資料</h2>
+        <form id="submission-form" class="space-y-6 text-left">
+            <input id="user-name" type="text" class="w-full bg-zinc-800 border border-zinc-700 p-3 rounded" placeholder="真實姓名" required>
+            <select id="user-region" class="w-full bg-zinc-800 border border-zinc-700 p-3 rounded" required>
+                <option value="taipei">5/14(四) 19:00 台北 喜樂今日</option>
+                <option value="taichung">5/19(二) 19:00 台中 站前秀泰</option>
+                <option value="kaohsiung">5/19(二) 19:00 高雄 夢時代秀泰</option>
+            </select>
+            <input type="tel" class="w-full bg-zinc-800 border border-zinc-700 p-3 rounded" placeholder="聯絡電話" required>
+            <button type="button" onclick="generateCertificate()" class="w-full bg-accent py-4 font-bold rounded text-xl mb-4">生成認證證書</button>
+            <button id="final-submit" type="submit" class="w-full bg-green-600 py-4 font-bold rounded text-xl hidden">確認送出 參加抽獎</button>
+        </form>
+    </section>
+
+    <section id="cert-section" class="max-w-4xl mx-auto mb-16 text-center hidden">
+        <div id="certificate" class="relative p-12 rounded-xl border-4 border-dashed aspect-[4/3] flex flex-col justify-center items-center shadow-2xl overflow-hidden mx-auto">
+            <div class="absolute inset-0 z-0 opacity-10 bg-center bg-cover"><img src="SWEAR_INTL_1SHT_FNL.jpg" class="object-cover w-full h-full"></div>
+            <div class="absolute top-8 left-8 z-20 w-20 h-20 bg-white p-1 rounded shadow-lg rotate-[-10deg] border border-gray-300">
+                <img src="SWEAR_INTL_1SHT_FNL.jpg" class="object-cover w-full h-full">
+            </div>
+            <div class="relative z-10 w-full">
+                <h3 class="text-5xl font-extrabold mb-12">共融大使認證</h3>
+                <p id="cert-name-display" class="text-6xl font-extrabold mb-12 border-b-4 border-white inline-block px-12 pb-3">[姓名]</p>
+                <p class="text-2xl mb-10">預約場次：<span id="cert-city-name">[影城資訊]</span></p>
+                <div class="flex justify-between items-end mt-16 w-full px-10">
+                    <div class="flex items-center gap-4 text-left">
+                        <div class="w-16 h-16 rounded-full border-4 border-yellow-500 overflow-hidden shadow-lg"><img src="kinple_logo.jpg" class="object-cover w-full h-full"></div>
+                        <p class="text-lg font-bold">DJ 金寶 認證</p>
+                    </div>
+                    <p class="text-lg">2026年5月</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="text-center text-gray-500 text-sm py-10">
+        © 2026 DJ Kinple x 【出口成髒】特映贈票活動
+    </footer>
+
+    <script>
+        let fbOk = false;
+        let igOk = false;
+
+        function socialClick(type) {
+            if (type === 'fb') fbOk = true;
+            if (type === 'ig') igOk = true;
+            
+            if (fbOk && igOk) {
+                const opt1 = document.getElementById('q1-opt1');
+                const opt2 = document.getElementById('q1-opt2');
+                const hint = document.getElementById('unlock-hint');
+                
+                opt1.classList.remove('btn-locked');
+                opt2.classList.remove('btn-locked');
+                opt1.classList.add('hover:bg-yellow-500', 'hover:text-black');
+                opt2.classList.add('hover:bg-yellow-500', 'hover:text-black');
+                
+                hint.textContent = "✓ 已完成社群任務。闖關解鎖！";
+                hint.className = "text-green-500 mb-6 font-bold";
+            }
+        }
+
+        function checkAnswer(num, correct) {
+            if (correct) {
+                if (num < 5) {
+                    document.getElementById('question-' + num).classList.add('hidden');
+                    document.getElementById('question-' + (num + 1)).classList.remove('hidden');
+                } else {
+                    document.getElementById('game-container').classList.add('hidden');
+                    document.getElementById('form-section').classList.remove('hidden');
+                }
+            } else {
+                alert("答案錯誤。重新挑戰。");
+            }
+        }
+
+        function generateCertificate() {
+            const name = document.getElementById('user-name').value;
+            const region = document.getElementById('user-region').value;
+            const cert = document.getElementById('certificate');
+            const regionMap = {
+                'taipei': '5/14 台北 喜樂今日',
+                'taichung': '5/19 台中 站前秀泰',
+                'kaohsiung': '5/19 高雄 夢時代秀泰'
+            };
+            if (name) {
+                document.getElementById('cert-name-display').textContent = name;
+                document.getElementById('cert-city-name').textContent = regionMap[region];
+                cert.classList.remove('cert-taipei', 'cert-taichung', 'cert-kaohsiung');
+                cert.classList.add('cert-' + region);
+                document.getElementById('cert-section').classList.remove('hidden');
+                document.getElementById('final-submit').classList.remove('hidden');
+            }
+        }
+    </script>
+</body>
+</html>
